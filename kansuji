@@ -19,11 +19,11 @@ def to_int(s):
         return int("".join(str(DIGITS[c]) for c in s))
 
 
-    total = 0              
-    section = 0            
-    digit = None           
-    last_small = 10**4     
-    last_large = 10**16    
+    total = 0              # 万・億・兆で区切ったところまでの合計
+    section = 0            # 万未満の部分の合計
+    digit = None           # 直前に読んだ数字
+    last_small = 10**4     # 直前の十・百・千（大きい順に並んでいるかの確認用）
+    last_large = 10**16    # 直前の万・億・兆
 
     for c in s:
         if c == "〇":
