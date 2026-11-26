@@ -10,22 +10,48 @@ LARGE = {"万": 10**4, "億": 10**8, "兆": 10**12}
 
 
 def to_int(s):
+    if s == "":
+        raise ValueError("空の行です")
+
     total = 0              # 万・億・兆で区切ったところまでの合計
     section = 0            # 万未満の部分の合計
     digit = None           # 直前に読んだ数字
+    last_small = 10**4     # 直前の十・百・千（大きい順に並んでいるかの確認用）
+    last_large = 10**16    # 直前の万・億・兆
+
     for c in s:
         if c in DIGITS:
+            if digit is not None:
+                raise ValueError("数字が続いています")
             digit = DIGITS[c]
         elif c in SMALL:
+            if SMALL[c] >= last_small:
+                raise ValueError("位の順番がおかしいです")
             section += (1 if digit is None else digit) * SMALL[c]
+            last_small = SMALL[c]
             digit = None
         elif c in LARGE:
+            if LARGE[c] >= last_large:
+                raise ValueError("位の順番がおかしいです")
             section += 0 if digit is None else digit
+            if section == 0:
+                raise ValueError(c + "の前に数がありません")
             total += section * LARGE[c]
-            section, digit = 0, None
+            last_large = LARGE[c]
+            section, digit, last_small = 0, None, 10**4
+        else:
+            raise ValueError("漢数字ではない文字があります: " + c)
+
     return total + section + (0 if digit is None else digit)
 
 
+status = 0
 for line in sys.stdin:
     s = line.rstrip("\n")
-    print(to_int(s))
+    try:
+        print(to_int(s))
+    except ValueError as e:
+        print("kansuji: " + s + ": " + str(e), file=sys.stderr)
+        status = 1
+
+sys.exit(status)

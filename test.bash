@@ -34,6 +34,35 @@ out=$(echo 一兆二億三万四 | ./kansuji)
 out=$(printf "二\n二十\n二千二十六\n" | ./kansuji)
 [ "${out}" = "$(printf "2\n20\n2026")" ] || ng "$LINENO"
 
+### STRANGE INPUT ###
+out=$(echo あ | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo 12 | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo 二二十 | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo 十百 | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(echo 万 | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
+out=$(printf "三\nあ\n五\n" | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "$(printf "3\n5")" ] || ng "$LINENO"
+
 
 [ "${res}" = 0 ] && echo OK
 exit $res
