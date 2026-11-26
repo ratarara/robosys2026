@@ -27,8 +27,8 @@ $ echo 一〇二四 | ./kansuji
 
 ```
 $ printf "三\nあ\n五\n" | ./kansuji
-kansuji: あ: 漢数字ではない文字があります: あ
 3
+kansuji: あ: 漢数字ではない文字があります: あ
 5
 ```
 
