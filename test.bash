@@ -16,6 +16,15 @@ out=$(echo 一 | ./kansuji)
 
 out=$(echo 九 | ./kansuji)
 [ "${out}" = 9 ]  || ng "$LINENO"
+out=$(echo 十一 | ./kansuji)
+[ "${out}" = 11 ] || ng "$LINENO"
+
+out=$(echo 二十 | ./kansuji)
+[ "${out}" = 20 ] || ng "$LINENO"
+
+out=$(echo 千二百三十四 | ./kansuji)
+[ "${out}" = 1234 ] || ng "$LINENO"
+
 
 [ "${res}" = 0 ] && echo OK
 exit $res
