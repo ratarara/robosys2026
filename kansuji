@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: BSD-3-Clause
 import sys
 
-DIGITS = {"一": 1, "二": 2, "三": 3, "四": 4,
+DIGITS = {"〇": 0, "一": 1, "二": 2, "三": 3, "四": 4,
+
           "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 SMALL = {"十": 10, "百": 100, "千": 1000}
 LARGE = {"万": 10**4, "億": 10**8, "兆": 10**12}
@@ -13,6 +14,11 @@ def to_int(s):
     if s == "":
         raise ValueError("空の行です")
 
+
+    if all(c in DIGITS for c in s):    # 一〇二四 のような位取りの書き方
+        return int("".join(str(DIGITS[c]) for c in s))
+
+
     total = 0              # 万・億・兆で区切ったところまでの合計
     section = 0            # 万未満の部分の合計
     digit = None           # 直前に読んだ数字
@@ -20,11 +26,14 @@ def to_int(s):
     last_large = 10**16    # 直前の万・億・兆
 
     for c in s:
-        if c in DIGITS:
+        if c == "〇":
+            raise ValueError("〇は一〇二四のような書き方でしか使えません")
+        elif c in DIGITS:
             if digit is not None:
                 raise ValueError("数字が続いています")
             digit = DIGITS[c]
         elif c in SMALL:
+
             if SMALL[c] >= last_small:
                 raise ValueError("位の順番がおかしいです")
             section += (1 if digit is None else digit) * SMALL[c]

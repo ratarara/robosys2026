@@ -63,6 +63,16 @@ out=$(printf "三\nあ\n五\n" | ./kansuji)
 [ "$?" = 1 ]      || ng "$LINENO"
 [ "${out}" = "$(printf "3\n5")" ] || ng "$LINENO"
 
+out=$(echo 一〇二四 | ./kansuji)
+[ "${out}" = 1024 ] || ng "$LINENO"
+
+out=$(echo 〇 | ./kansuji)
+[ "${out}" = 0 ]  || ng "$LINENO"
+
+out=$(echo 千〇一 | ./kansuji)
+[ "$?" = 1 ]      || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
 
 [ "${res}" = 0 ] && echo OK
 exit $res
