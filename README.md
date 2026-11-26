@@ -1,14 +1,35 @@
-# plusコマンド
+# kansuji
 ![test](https://github.com/ratarara/robosys2026/actions/workflows/test.yml/badge.svg)
 
-標準入力から読み込んだ数字を足して出力します。
+標準入力から読み込んだ漢数字を、算用数字に変換して出力するコマンドです。
 
-## 使い方
+## インストール
 ```
 $ git clone https://github.com/ratarara/robosys2026.git
 $ cd robosys2026
-$ seq 5 | ./plus
-15
+```
+
+## 使い方
+1行に1つの漢数字を入力すると、1行ずつ変換して出力します。
+
+```
+$ echo 千二百三十四 | ./kansuji
+1234
+$ echo 一兆二億三万四 | ./kansuji
+1000200030004
+$ echo 一〇二四 | ./kansuji
+1024
+```
+
+- 使える文字: 〇、一〜九、十、百、千、万、億、兆
+- `一〇二四` のように数字を並べる書き方にも対応しています。
+- 漢数字として読めない行があると、標準エラー出力にメッセージを出し、終了ステータス1で終了します。読めた行は出力されます。
+
+```
+$ printf "三\nあ\n五\n" | ./kansuji
+kansuji: あ: 漢数字ではない文字があります: あ
+3
+5
 ```
 
 ## 必要なソフトウェア
@@ -20,6 +41,6 @@ $ seq 5 | ./plus
 
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
-- このパッケージのコードは、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、本人の許可を得て自身の著作としたものです。
+- テストスクリプトの書き方は、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）を参考にしています。
     - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
 - © 2026 Kaho Hiyane
