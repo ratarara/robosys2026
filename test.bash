@@ -25,6 +25,15 @@ out=$(echo 二十 | ./kansuji)
 out=$(echo 千二百三十四 | ./kansuji)
 [ "${out}" = 1234 ] || ng "$LINENO"
 
+out=$(echo 三億五千万 | ./kansuji)
+[ "${out}" = 350000000 ] || ng "$LINENO"
+
+out=$(echo 一兆二億三万四 | ./kansuji)
+[ "${out}" = 1000200030004 ] || ng "$LINENO"
+
+out=$(printf "二\n二十\n二千二十六\n" | ./kansuji)
+[ "${out}" = "$(printf "2\n20\n2026")" ] || ng "$LINENO"
+
 
 [ "${res}" = 0 ] && echo OK
 exit $res

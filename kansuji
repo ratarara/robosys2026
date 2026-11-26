@@ -6,18 +6,24 @@ import sys
 DIGITS = {"一": 1, "二": 2, "三": 3, "四": 4,
           "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 SMALL = {"十": 10, "百": 100, "千": 1000}
+LARGE = {"万": 10**4, "億": 10**8, "兆": 10**12}
 
 
 def to_int(s):
-    total = 0
+    total = 0              # 万・億・兆で区切ったところまでの合計
+    section = 0            # 万未満の部分の合計
     digit = None           # 直前に読んだ数字
     for c in s:
         if c in DIGITS:
             digit = DIGITS[c]
         elif c in SMALL:
-            total += (1 if digit is None else digit) * SMALL[c]
+            section += (1 if digit is None else digit) * SMALL[c]
             digit = None
-    return total + (0 if digit is None else digit)
+        elif c in LARGE:
+            section += 0 if digit is None else digit
+            total += section * LARGE[c]
+            section, digit = 0, None
+    return total + section + (0 if digit is None else digit)
 
 
 for line in sys.stdin:
